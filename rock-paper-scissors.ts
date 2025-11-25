@@ -1,1 +1,7 @@
-export const createRockPaperScissors = ()=>{}
+export const createRockPaperScissors = ()=>{
+    return {
+        play(p1Move:string,p2Move:string) {
+            
+        }
+    }
+}
