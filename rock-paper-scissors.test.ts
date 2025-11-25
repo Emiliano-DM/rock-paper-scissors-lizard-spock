@@ -12,4 +12,16 @@ describe('rock-paper-scissors', ()=>{
         //Assert
         expect(actual).toBe("Player wins")
     })
+
+    test('given player move paper and the opponent player move scissor should return player loses',()=>{
+        
+        //Arrange
+        const sut = createRockPaperScissors();
+
+        //Act
+        const actual = sut.play("Paper","Scissors");
+
+        //Assert
+        expect(actual).toBe("Player loses")
+    })
 })
