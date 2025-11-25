@@ -1,4 +1,4 @@
-import { createRockPaperScissors, Move } from "./rock-paper-scissors";
+import { createRockPaperScissors, Move, Outcome } from "./rock-paper-scissors";
 
 describe('rock-paper-scissors', ()=>{
     test('given player move paper and the opponent player move rock should return player wins',()=>{
@@ -10,7 +10,7 @@ describe('rock-paper-scissors', ()=>{
         const actual = sut.play(Move.Paper,Move.Rock);
 
         //Assert
-        expect(actual).toBe("Player wins")
+        expect(actual).toBe(Outcome.PlayerWins)
     })
 
     test('given player move paper and the opponent player move scissor should return player loses',()=>{
@@ -22,6 +22,6 @@ describe('rock-paper-scissors', ()=>{
         const actual = sut.play(Move.Paper,Move.Scissors);
 
         //Assert
-        expect(actual).toBe("Player loses")
+        expect(actual).toBe(Outcome.PlayerLoses)
     })
 })
