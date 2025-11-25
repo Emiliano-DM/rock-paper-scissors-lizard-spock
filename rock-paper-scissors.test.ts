@@ -1,5 +1,5 @@
 describe('rock-paper-scissors', ()=>{
-    test('',()=>{
-        
+    test('given player move paper and the opponent player move rock should return player wins',()=>{
+
     })
 })
