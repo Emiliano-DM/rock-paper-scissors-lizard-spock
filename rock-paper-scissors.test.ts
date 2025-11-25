@@ -10,5 +10,6 @@ describe('rock-paper-scissors', ()=>{
         const actual = sut.play("Paper","Rock");
 
         //Assert
+        expect(actual).toBe("Player wins")
     })
 })
