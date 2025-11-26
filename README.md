@@ -5,10 +5,14 @@ Input player choises, output result of that match
 ### TEST CASES
 Player move   | Oppenent move  | Result
 Paper         | Rock           | Player wins
-Paper         | Scissors       | Player looses
+Paper         | Scissors       | Player loses
 Paper         | Paper          | Tie
-Scissor       | Rock           | Player looses
-...
+Scissors      | Paper          | Player wins
+Scissors      | Rock           | Player loses
+Scissors      | Scissors       | Tie
+Rock          | Paper          | Player loses
+Rock          | Rock           | Tie
+Rock          | Scissors       | Player wins
 
 ### Method of resolution
 Simple if statements.
