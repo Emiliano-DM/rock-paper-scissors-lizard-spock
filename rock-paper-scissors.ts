@@ -23,14 +23,10 @@ const beats: Record<Move, Move[]> = {
 export const createRockPaperScissors = ()=>{
     return {
         play(playerMove:Move,opponentMove:Move):Outcome {
-
-            if (playerMove === opponentMove){
-                return Outcome.Tie
-            }
-
             const winCondition = beats[playerMove]
-            if (winCondition.includes(opponentMove)) return Outcome.PlayerWins
-            return Outcome.PlayerLoses
+
+            return playerMove === opponentMove? Outcome.Tie :
+            winCondition.includes(opponentMove) ? Outcome.PlayerWins : Outcome.PlayerLoses
         }
     }
 }
