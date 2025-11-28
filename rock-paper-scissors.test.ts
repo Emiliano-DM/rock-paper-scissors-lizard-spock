@@ -2,133 +2,427 @@ import { createRockPaperScissors, Move, Outcome } from "./rock-paper-scissors";
 
 describe('rock-paper-scissors', ()=>{
     describe('play', ()=> {
-        describe('player move paper', ()=>{
-            test('opponent player move rock should return player wins',()=>{
-                
-                //Arrange
-                const sut = createRockPaperScissors();
+        describe('player wins', ()=>{
+            describe('player moves paper',()=>{
+                test('opponent player move rock',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Paper;
+                    const opponentMove = Move.Rock;
+                    const expected = Outcome.PlayerWins;
 
-                //Act
-                const actual = sut.play(Move.Paper,Move.Rock);
+                    const sut = createRockPaperScissors();
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
 
-                //Assert
-                expect(actual).toBe(Outcome.PlayerWins)
+                    
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+                test('opponent player move spock',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Paper;
+                    const opponentMove = Move.Spock;
+                    const expected = Outcome.PlayerWins;
+
+                    const sut = createRockPaperScissors();
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
             })
 
-            test('opponent player move scissor should return player loses',()=>{
-                
-                //Arrange
-                const sut = createRockPaperScissors();
+            describe('player moves scissors', ()=>{
+                test('opponent player move paper',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Scissors;
+                    const opponentMove = Move.Paper;
+                    const expected = Outcome.PlayerWins;
 
-                //Act
-                const actual = sut.play(Move.Paper,Move.Scissors);
+                    const sut = createRockPaperScissors();
 
-                //Assert
-                expect(actual).toBe(Outcome.PlayerLoses)
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+                test('opponent player move lizard',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Scissors;
+                    const opponentMove = Move.Lizard;
+                    const expected = Outcome.PlayerWins;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+
             })
 
-            test('opponent player move paper should return tie',()=>{
-                
-                //Arrange
-                const sut = createRockPaperScissors();
+            describe('player moves rock', ()=>{
+                test('opponent player move scissors',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Rock;
+                    const opponentMove = Move.Scissors;
+                    const expected = Outcome.PlayerWins;
 
-                //Act
-                const actual = sut.play(Move.Paper,Move.Paper);
+                    const sut = createRockPaperScissors();
 
-                //Assert
-                expect(actual).toBe(Outcome.Tie)
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+                test('opponent player move lizard',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Rock;
+                    const opponentMove = Move.Lizard;
+                    const expected = Outcome.PlayerWins;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+            })
+
+            describe('player moves spock',()=>{
+                test('opponent player move rock',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Spock;
+                    const opponentMove = Move.Rock;
+                    const expected = Outcome.PlayerWins;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+                test('opponent player move scissors',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Spock;
+                    const opponentMove = Move.Scissors;
+                    const expected = Outcome.PlayerWins;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+            })
+
+            describe('player moves lizard',()=>{
+                test('opponent player move paper',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Lizard;
+                    const opponentMove = Move.Paper;
+                    const expected = Outcome.PlayerWins;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+                test('opponent player move spock',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Lizard;
+                    const opponentMove = Move.Spock;
+                    const expected = Outcome.PlayerWins;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
             })
 
         })
 
-        describe('player move scissors', ()=>{
-            test('opponent player move paper should return player wins',()=>{
-                
-                //Arrange
-                const sut = createRockPaperScissors();
+        describe('player loses', ()=>{
+            describe('player moves paper', ()=>{
+                test('opponent player move scissor',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Paper;
+                    const opponentMove = Move.Scissors;
+                    const expected = Outcome.PlayerLoses;
 
-                //Act
-                const actual = sut.play(Move.Scissors,Move.Paper);
+                    const sut = createRockPaperScissors();
+                    
+                    //Act
+                    const actual = sut.play(playerMove,Move.Scissors);
 
-                //Assert
-                expect(actual).toBe(Outcome.PlayerWins)
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+                test('opponent player move lizard',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Paper;
+                    const opponentMove = Move.Lizard;
+                    const expected = Outcome.PlayerLoses;
+
+                    const sut = createRockPaperScissors();
+                    
+                    //Act
+                    const actual = sut.play(playerMove,Move.Scissors);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
             })
 
-            test('opponent player move rock should return player loses',()=>{
-                
-                //Arrange
-                const sut = createRockPaperScissors();
+            describe('player moves scissors', ()=>{
+                test('opponent player move rock',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Scissors;
+                    const opponentMove = Move.Rock;
+                    const expected = Outcome.PlayerLoses;
 
-                //Act
-                const actual = sut.play(Move.Scissors,Move.Rock);
+                    const sut = createRockPaperScissors();
 
-                //Assert
-                expect(actual).toBe(Outcome.PlayerLoses)
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+                test('opponent player move spock',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Scissors;
+                    const opponentMove = Move.Spock;
+                    const expected = Outcome.PlayerLoses;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
             })
 
-            test('opponent player move scissors should return tie',()=>{
-                
-                //Arrange
-                const sut = createRockPaperScissors();
+            describe('player moves rock',()=>{
+                test('opponent player move paper',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Rock;
+                    const opponentMove = Move.Paper;
+                    const expected = Outcome.PlayerLoses;
 
-                //Act
-                const actual = sut.play(Move.Scissors,Move.Scissors);
+                    const sut = createRockPaperScissors();
 
-                //Assert
-                expect(actual).toBe(Outcome.Tie)
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+                test('opponent player move spock',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Rock;
+                    const opponentMove = Move.Spock;
+                    const expected = Outcome.PlayerLoses;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+            })
+
+            describe('player moves spock',()=>{
+                test('opponent player move lizard',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Spock;
+                    const opponentMove = Move.Lizard;
+                    const expected = Outcome.PlayerLoses;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+                test('opponent player move paper',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Paper;
+                    const opponentMove = Move.Lizard;
+                    const expected = Outcome.PlayerLoses;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+            })
+
+            describe('player moves lizard',()=>{
+                test('opponent player move scissors',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Lizard;
+                    const opponentMove = Move.Scissors;
+                    const expected = Outcome.PlayerLoses;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
+
+                test('opponent player move rock',()=>{
+                    
+                    //Arrange
+                    const playerMove = Move.Lizard;
+                    const opponentMove = Move.Rock;
+                    const expected = Outcome.PlayerLoses;
+
+                    const sut = createRockPaperScissors();
+
+                    //Act
+                    const actual = sut.play(playerMove,opponentMove);
+
+                    //Assert
+                    expect(actual).toBe(expected)
+                })
             })
         })
 
-        describe('player move rock', ()=>{
-            test('opponent player move paper should return player loses',()=>{
+        describe('player tie', ()=>{
+            test('player moves paper opponent player move paper',()=>{
                 
                 //Arrange
+                const playerMove = Move.Paper;
+                const opponentMove = Move.Paper;
+                const expected = Outcome.Tie;
+
                 const sut = createRockPaperScissors();
 
                 //Act
-                const actual = sut.play(Move.Rock,Move.Paper);
+                const actual = sut.play(playerMove,opponentMove);
 
                 //Assert
-                expect(actual).toBe(Outcome.PlayerLoses)
+
+                expect(actual).toBe(expected)
             })
 
-            test('opponent player move scissors should return player wins',()=>{
+            test('player moves scissors opponent player move scissors',()=>{
                 
                 //Arrange
+                const playerMove = Move.Scissors;
+                const opponentMove = Move.Scissors;
+                const expected = Outcome.Tie;
+
                 const sut = createRockPaperScissors();
 
                 //Act
-                const actual = sut.play(Move.Rock,Move.Scissors);
+                const actual = sut.play(playerMove,opponentMove);
 
                 //Assert
-                expect(actual).toBe(Outcome.PlayerWins)
+                expect(actual).toBe(expected)
             })
 
-                        test('opponent player move scissors should return player wins',()=>{
+            test('player moves rock opponent player move rock',()=>{
                 
                 //Arrange
+                const playerMove = Move.Rock;
+                const opponentMove = Move.Rock;
+                const expected = Outcome.Tie;
+
                 const sut = createRockPaperScissors();
 
                 //Act
-                const actual = sut.play(Move.Rock,Move.Scissors);
+                const actual = sut.play(playerMove,opponentMove);
 
                 //Assert
-                expect(actual).toBe(Outcome.PlayerWins)
+                expect(actual).toBe(expected)
             })
 
-            test('opponent player move rock should return tie',()=>{
+            test('player moves spock opponent player move spock',()=>{
                 
                 //Arrange
+                const playerMove = Move.Spock;
+                const opponentMove = Move.Spock;
+                const expected = Outcome.Tie;
+
                 const sut = createRockPaperScissors();
 
                 //Act
-                const actual = sut.play(Move.Rock,Move.Rock);
+                const actual = sut.play(playerMove,opponentMove);
 
                 //Assert
-                expect(actual).toBe(Outcome.Tie)
+                expect(actual).toBe(expected)
             })
 
+            test('player moves lizard opponent player move lizard',()=>{
+                
+                //Arrange
+                const playerMove = Move.Lizard;
+                const opponentMove = Move.Lizard;
+                const expected = Outcome.Tie;
+
+                const sut = createRockPaperScissors();
+
+                //Act
+                const actual = sut.play(playerMove,opponentMove);
+
+                //Assert
+                expect(actual).toBe(expected)
+            })
         })
+
+    
     })
 
 })
